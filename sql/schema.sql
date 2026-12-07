@@ -1,0 +1,40 @@
+PRAGMA foreign_keys = ON;
+
+CREATE TABLE players (
+    player_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL UNIQUE,
+    category TEXT NOT NULL CHECK(category IN ('BAT','BOWL','AR','WK')),
+    value INTEGER NOT NULL CHECK(value > 0)
+);
+
+CREATE TABLE matches (
+    match_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    match_name TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE stats (
+    stat_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    player_id INTEGER NOT NULL,
+    match_id INTEGER NOT NULL,
+    scored INTEGER NOT NULL DEFAULT 0,
+    faced INTEGER NOT NULL DEFAULT 0,
+    fours INTEGER NOT NULL DEFAULT 0,
+    sixes INTEGER NOT NULL DEFAULT 0,
+    bowled INTEGER NOT NULL DEFAULT 0,
+    maiden INTEGER NOT NULL DEFAULT 0,
+    given INTEGER NOT NULL DEFAULT 0,
+    wkts INTEGER NOT NULL DEFAULT 0,
+    catches INTEGER NOT NULL DEFAULT 0,
+    stumping INTEGER NOT NULL DEFAULT 0,
+    run_out INTEGER NOT NULL DEFAULT 0,
+    UNIQUE(player_id, match_id),
+    FOREIGN KEY(player_id) REFERENCES players(player_id),
+    FOREIGN KEY(match_id) REFERENCES matches(match_id)
+);
+
+CREATE TABLE teams (
+    team_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL UNIQUE,
+    players TEXT NOT NULL,
+    value INTEGER NOT NULL
+);
